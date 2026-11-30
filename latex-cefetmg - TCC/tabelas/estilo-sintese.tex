@@ -29,6 +29,7 @@
 
 \newcommand{\SinteseInicio}[2]{%
    \begingroup
+   \renewcommand{\LTcaptype}{quadro}%
    \SingleSpacing
    \fontsize{9}{11}\selectfont
    \setlength{\parindent}{0pt}%
@@ -55,14 +56,14 @@
    \SinteseCabecalho
    \arrayrulecolor{sinteseLine}\midrule[0.5pt]
    \endfirsthead
-   \multicolumn{5}{@{}l}{\itshape Tabela \thetable\ -- continuação}\\[1mm]
+   \multicolumn{5}{@{}l}{\itshape \quadroname\ \thequadro\ -- continuação}\\[1mm]
    \arrayrulecolor{sinteseForest}\toprule[1.6pt]
    \SinteseCabecalho
    \arrayrulecolor{sinteseLine}\midrule[0.5pt]
    \endhead
    \endfoot
    \arrayrulecolor{sinteseForest}\bottomrule[1pt]
-   \multicolumn{5}{@{}p{\linewidth}@{}}{\itshape Fonte: elaboração própria.}\\
+   \multicolumn{5}{@{}p{\linewidth}@{}}{\fontsize{10}{12}\selectfont Fonte: Elaborado pelo autor (2026).}\\
    \endlastfoot
 }
 

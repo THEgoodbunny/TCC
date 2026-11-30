@@ -1,6 +1,13 @@
 % Tabela-síntese da seção 3.1 (machine learning aplicado à otimização de portfólios)
 \SinteseInicio{Estudos sobre \acl{ml} aplicado à otimização de portfólios}{tab:sintese_ml_portfolio}
 
+\SinteseAutor{paiva2019decision} &
+Fusão entre \acs{ml} e seleção de portfólio. &
+\acs{svm} classifica ações quanto ao atingimento de um ganho-alvo em operações de \textit{day trade}; os ativos selecionados recebem pesos pela \acs{mv}. &
+A fusão \acs{svm} + \acs{mv} supera as alternativas avaliadas (\acs{svm} + 1/N, seleção aleatória + \acs{mv} e índice de mercado); quanto maior o ganho-alvo, melhor o desempenho discriminatório do \acs{svm}. &
+Base metodológica direta: classificação quanto ao atingimento de um \textit{target} seguida de alocação \acs{mv}, adaptada aqui com o \acs{adaboost} ao mercado de criptoativos. \\
+\SinteseLinha
+
 \SinteseAutor{wang2020portfolio} &
 Pré-seleção e formação de carteiras. &
 \acs{lstm} aplicada a séries financeiras de longo prazo, seguida de seleção de ativos e otimização \acs{mv}. &
@@ -12,13 +19,13 @@ Exemplifica a sequência previsão, seleção e alocação que aproxima o \acs{m
 Previsão de preços e alocação \acs{mv}. &
 \acs{xgboost} com algoritmo do vaga-lume aprimorado para prever preços na Bolsa de Xangai; seleção dos ativos de maior retorno previsto e alocação \acs{mv}. &
 Relata melhores resultados em retorno e risco do que métodos sem previsão e diferentes \textit{benchmarks}. &
-Antecedente direto do fluxo em duas etapas, previsão por \acs{ml} seguida de \acs{mv}, adotado no presente estudo. \\
+Antecedente da pré-seleção de ativos por \acs{ml} antes da alocação \acs{mv}, lógica próxima à do presente estudo, que pré-seleciona os ativos por classificação. \\
 \SinteseLinha
 
 \SinteseAutor{ma2021portfolio} &
 Previsão de retornos e otimização. &
 Comparação de modelos estatísticos, \acs{ml} e aprendizado profundo; seleção e alocação por \acs{mv} e ômega. &
-\acs{arima} supera \acs{cnn} e SVR na previsão; os ganhos de \textit{Random Forest} dependem da alocação e dos custos, que favorecem SVR em ômega. &
+\acs{arima} supera \acs{cnn} e \acs{svr} na previsão; os ganhos de \textit{Random Forest} dependem da alocação e dos custos, que favorecem \acs{svr} em ômega. &
 Distingue qualidade preditiva de utilidade na carteira; evita pressupor superioridade automática do \acs{ml}. \\
 \SinteseLinha
 

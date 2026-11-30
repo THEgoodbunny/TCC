@@ -6,21 +6,30 @@
 \chapter{Metodologia}
 \label{chap_metodologia}
 
-O presente estudo foi estruturado de forma a analisar a aplicação do aprendizado de máquina ao processo de construção de um portfólio de criptomoedas. Para tal, serão utilizados dados históricos do mercado, para subsidiar de insumo um modelo baseado em \textit{machine learning} na tentativa de captar o movimento de mercado dos criptoativos ao longo do tempo. Em resumo, os dados em questão serão, posteriormente, utilizados no treinamento e avaliação de um modelo de classificação baseado no algoritmo de aprendizado supervisionado \textit{\acl{adaboost}} (\acs{adaboost}).
+Este capítulo detalha a metodologia adotada no trabalho. Inicialmente, a pesquisa será caracterizada quanto à sua natureza, abordagem, objetivos e procedimentos técnicos. Nas seções seguintes, serão descritas as etapas do experimento, da coleta dos dados à comparação dos resultados com estratégias de referência.
 
-De forma a caracterizar o trabalho, a classificação proposta por \citeonline{vergara2016projetos} o considera como uma pesquisa aplicada, pois ele busca desenvolver uma solução a um problema prático. Afinal, conforme já justificado anteriormente, é importante a utilização de ferramentas que apoiem as decisões envolvidas na estruturação de uma carteira de criptoativos. Assim, o trabalho não se limita a uma discussão teórica sobre o assunto, mas envolve a construção e avaliação de um procedimento, utilizando uma abordagem quantitativa, pois será baseado na manipulação constante de dados numéricos e no uso de métricas estatísticas e financeiras.
+O presente estudo é aplicado quanto à sua natureza, uma vez que, segundo \citeonline[p.~52]{prodanov2013metodologia}, a pesquisa aplicada ``objetiva gerar conhecimentos para aplicação prática dirigidos à solução de problemas específicos''. Nesse sentido, o trabalho busca responder a um problema concreto, a estruturação de uma carteira de criptoativos, por meio da construção e da avaliação de um procedimento que combina o algoritmo \acs{adaboost} na seleção dos ativos e o modelo de média-variância de Markowitz na definição dos pesos. Quanto à abordagem, a pesquisa é quantitativa. Conforme \citeonline{prodanov2013metodologia}, essa abordagem traduz as informações em números para classificá-las e analisá-las, recorrendo a técnicas estatísticas. Neste trabalho, todas as etapas se baseiam em dados numéricos, tais quais séries históricas de preços e volumes, atributos calculados a partir delas e métricas estatísticas e financeiras utilizadas na avaliação dos resultados.
 
-Quanto aos fins, a pesquisa apresenta caráter descritivo. De acordo com \citeonline{gil2002projetos}, esse tipo de investigação tem como objetivo a descrição de características de um determinado fenômeno ou o estabelecimento de relações entre variáveis. De forma convergente, \citeonline{vergara2016projetos} a considera como aquela voltada à exposição das características de um fenômeno, mesmo sem o compromisso da explicação das causas. Nesse contexto, o estudo irá descrever e avaliar o comportamento de um modelo de classificação.
+Quanto aos objetivos, a pesquisa é descritiva e explicativa. É descritiva porque, de acordo com \citeonline{gil2002projetos}, esse tipo de pesquisa visa a descrição das características de um fenômeno ou o estabelecimento de relações entre variáveis, o que corresponde, aqui, à descrição do desempenho do \acs{adaboost} na classificação dos criptoativos para cada retorno-alvo. É também explicativa porque, para \citeonline[p.~43]{gil2002projetos}, as pesquisas explicativas buscam ``identificar os fatores que determinam ou que contribuem para a ocorrência dos fenômenos''. Essa característica se manifesta na comparação entre as estratégias de carteira, estruturadas de modo a isolar a contribuição da seleção de ativos pelo \acs{adaboost} e a da otimização de pesos pelo modelo de Markowitz no desempenho obtido.
 
-Quanto aos meios de investigação, conforme a classificação proposta por \citeonline{vergara2016projetos}, o trabalho caracteriza-se como bibliográfico e documental. A dimensão bibliográfica decorre do uso de livros, artigos científicos e demais publicações acadêmicas voltadas à fundamentação teórica sobre criptomoedas, teoria moderna do portfólio e aprendizado de máquina. A dimensão documental, por sua vez, relaciona-se à utilização de dados secundários de mercado, como preços históricos, volumes negociados, retornos e demais informações financeiras dos criptoativos analisados. Assim, a pesquisa utiliza documentos e registros já existentes para a análise.
-
-Por fim, a investigação em questão é considerada \textit{ex-post-facto}, já que os dados analisados correspondem a eventos passados do mercado. Nesse tipo de pesquisa, conforme \citeonline{gil1989metodos}, o pesquisador não exerce controle direto sobre as variáveis independentes, pois os fenômenos observados já ocorreram. Assim, no presente estudo, não haverá intervenção sobre o comportamento dos criptoativos, como preços, volumes negociados, retornos ou volatilidade. A atuação da pesquisa ocorrerá no tratamento e na análise desses dados, bem como na construção das variáveis, no treinamento do modelo \acs{adaboost} e na avaliação das carteiras formadas a partir dos resultados obtidos.
+Quanto aos procedimentos técnicos, a investigação é bibliográfica, documental e experimental. É bibliográfica por ser desenvolvida com base em material já elaborado, constituído principalmente de livros e artigos científicos, que fundamentam o referencial teórico e a análise dos trabalhos relacionados \cite{gil2002projetos}. É documental por utilizar materiais que ainda não receberam tratamento analítico \cite{gil2002projetos}, no caso, os arquivos históricos brutos de negociação disponibilizados pelo repositório público da Binance \cite{binancepublicdata}. Por fim, a pesquisa é experimental. Segundo \citeonline{gil2002projetos}, esse delineamento consiste em determinar um objeto de estudo, selecionar as variáveis capazes de influenciá-lo e definir as formas de controle e de observação dos efeitos que essas variáveis produzem no objeto. A manipulação das variáveis permite, assim, estudar a relação entre causas e efeitos \cite{prodanov2013metodologia}. No presente trabalho, o objeto de estudo são as estratégias de formação de carteira, e as variáveis manipuladas pelo pesquisador são o método de seleção dos ativos (\acs{adaboost} ou seleção aleatória), a regra de alocação (pesos iguais ou otimização de Markowitz, nas versões de mínima variância e de máximo Sharpe), o retorno-alvo (1\%, 2\% e 3\%) e a consideração dos custos de transação (com e sem custos). Os efeitos dessas escolhas são observados sobre as métricas de classificação e de desempenho financeiro. O controle é garantido pela aplicação de todas as estratégias sobre os mesmos dados, o mesmo período e as mesmas janelas de análise, de modo que as diferenças observadas possam ser atribuídas às variáveis manipuladas. 
 
 % -----------------------------------------------------------------------------
 \section{Desenho do experimento}
 \label{sec_desenho_do_experimento}
 
-A \autoref{fig_desenho_experimento} apresenta as etapas do experimento da pesquisa a ser desenvolvida no presente trabalho. Assim, é possível delinear com clareza o fluxo metodológico a ser adotado.
+Como exposto na \autoref{sec_tomada_de_decisao_no_mercado_financeiro}, a premissa do estudo se baseia na noção de tendências de mercado e de que dados do passado influenciam eventos futuros. Por essa razão, o trabalho consistirá na extração e tratamento de dados históricos para a geração do modelo. A obtenção será feita por meio do repositório público de dados históricos da Binance, que disponibiliza os dados de mercado em arquivos para download. Em seguida, será feito o pré-processamento dos dados, para a harmonização, limpeza e tratamento das informações. O modelo será um classificador binário, responsável por identificar os ativos com o potencial de atingir retornos-alvo de 1\%, 2\% e 3\%. As etapas de montagem do modelo estão detalhadas na \autoref{fig_desenho_experimento}, que conta com:
+
+\begin{alineas}
+    \item coleta de dados;
+    \item pré-processamento;
+    \item construção de variáveis;
+    \item definição do \textit{target};
+    \item atributos e \textit{feature selection};
+    \item treinamento do modelo;
+    \item formação da carteira;
+    \item avaliação de resultados.
+\end{alineas}
 
 \begin{figure}[htbp]
     \caption{Desenho do experimento}
@@ -43,41 +52,40 @@ A \autoref{fig_desenho_experimento} apresenta as etapas do experimento da pesqui
             % Linha 1
             \node[titulo] (t1) at (\colA,\linA) {Coleta de dados};
             \node[corpo] (c1) at (t1.south) {%
-                \textbullet~Dados históricos de criptomoedas em bases especializadas.\\[1mm]
+                \textbullet~Dados históricos de criptomoedas do repositório público da Binance.\\[1mm]
                 \textbullet~Variáveis: abertura, fechamento, máxima, mínima e volume.};
             \node[titulo] (t2) at (\colB,\linA) {Pré-processamento};
             \node[corpo] (c2) at (t2.south) {%
-                \textbullet~Padronização e limpeza dos dados.\\[1mm]
+                \textbullet~Harmonização e limpeza dos dados.\\[1mm]
                 \textbullet~Tratamento de dados ausentes.};
             \node[titulo] (t3) at (\colC,\linA) {Construção de variáveis};
             \node[corpo] (c3) at (t3.south) {%
-                \textbullet~Cálculo de retornos e indicadores técnicos.\\[1mm]
-                \textbullet~Organização das variáveis de entrada do modelo.};
+                \textbullet~Variáveis de decisão: compra, máximo atingido, venda e resultado real.\\[1mm]
+                \textbullet~Janela de permanência de quatro dias.};
 
             % Linha 2
             \node[titulo] (t4) at (\colC,\linB) {Definição do \textit{target}};
             \node[corpo] (c4) at (t4.south) {%
                 \textbullet~Classificação binária.\\[1mm]
-                \textbullet~Retornos testados: 3\%, 4\% e 5\%.};
+                \textbullet~Retornos testados: 1\%, 2\% e 3\%.};
             \node[titulo] (t5) at (\colB,\linB) {Atributos e \textit{feature selection}};
             \node[corpo] (c5) at (t5.south) {%
-                \textbullet~Seleção dos atributos mais relevantes.\\[1mm]
-                \textbullet~\textit{Feature selection}.};
+                \textbullet~Cálculo dos retornos e indicadores técnicos.\\[1mm]
+                \textbullet~Seleção dos atributos mais relevantes.};
             \node[titulo] (t6) at (\colA,\linB) {Treinamento do modelo};
             \node[corpo] (c6) at (t6.south) {%
                 \textbullet~Janelas deslizantes.\\[1mm]
-                \textbullet~Normalização.\\[1mm]
                 \textbullet~\textit{Adaptive Boosting} (AdaBoost).};
 
             % Linha 3
             \node[titulo] (t7) at (\colA,\linC) {Formação da carteira};
             \node[corpo] (c7) at (t7.south) {%
-                \textbullet~Seleção de, no mínimo, 15 criptomoedas.\\[1mm]
-                \textbullet~Diversificação do portfólio.};
+                \textbullet~Ativos classificados pelo AdaBoost como capazes de atingir o alvo.\\[1mm]
+                \textbullet~Pesos por Markowitz: mínima variância e máximo Sharpe.};
             \node[titulo] (t8) at (\colB,\linC) {Avaliação de resultados};
             \node[corpo] (c8) at (t8.south) {%
-                \textbullet~Métricas: acurácia, precisão, \textit{recall}, \textit{F1-score} e ROC-AUC.\\[1mm]
-                \textbullet~Comparação das \textit{baselines}.};
+                \textbullet~Classificação: acurácia, precisão, \textit{recall}, \textit{F1-score} e ROC-AUC.\\[1mm]
+                \textbullet~Desempenho financeiro das carteiras, com e sem custos, comparado às \textit{baselines}.};
 
             % Setas
             \draw[seta] (c1.east) -- (c2.west);
@@ -91,46 +99,64 @@ A \autoref{fig_desenho_experimento} apresenta as etapas do experimento da pesqui
         }
 
         \vspace{2mm}
-        {\raggedright\fontsize{10}{12}\selectfont Fonte: elaborado pelo autor (2026).\par}
-        {\raggedright\fontsize{10}{12}\selectfont Legenda: este é o desenho das diferentes etapas do experimento desenvolvido no trabalho.\par}
+        {\raggedright\fontsize{10}{12}\selectfont Fonte: Elaborado pelo autor (2026).\par}
+        {\raggedright\fontsize{10}{12}\selectfont Legenda: etapas do experimento, da coleta dos dados à avaliação dos resultados.\par}
     \end{minipage}
 \end{figure}
-
-A premissa na qual a abordagem proposta está baseada é de que comportamentos observados no passado tendem a se repetir no futuro. Nesse sentido, dados históricos serão coletados para alimentação do modelo a ser desenvolvido. A obtenção será feita por meio do repositório público de dados históricos da Binance, que disponibiliza os dados de mercado em arquivos para \textit{download}. Em seguida, será feito o pré-processamento dos dados, para a padronização, limpeza e tratamento das informações.
-
-A partir disso, serão construídas as variáveis de análise e a definição do \textit{target} da pesquisa, em que serão testados retornos de 3\%, 4\% e 5\%. Na sequência, é feita a seleção dos atributos mais relevantes para, então, utilizar os dados no treinamento do algoritmo. Com base nos resultados, serão aplicados os conceitos de otimização de portfólio, selecionando a carteira de mínima variância para a seleção dos criptoativos que irão compor a carteira de investimento.
 
 % -----------------------------------------------------------------------------
 \section{Dados da pesquisa}
 \label{sec_dados_da_pesquisa}
 
-Os dados de entrada da pesquisa serão compostos por séries históricas de criptoativos negociados no mercado à vista (\textit{spot}) da Binance. Dessa forma, serão utilizados os arquivos do repositório público de dados históricos da plataforma, hospedado em um \textit{bucket} da Amazon S3, que disponibiliza os dados de mercado agregados em arquivos diários ou mensais \cite{binancepublicdata}. No caso das velas de mercado, os arquivos são organizados por par negociado, intervalo de tempo e mês de referência.
+Os dados utilizados serão provenientes da corretora Binance, a escolha se deve ao entendimento de que a Binance possui dados públicos com uma das séries históricas mais abrangentes entre as opções existentes, contando com dados desde agosto de 2017, poucas semanas após o início de suas operações. Tais dados são provenientes do repositório público de dados históricos da plataforma, hospedado em um \textit{bucket} do Amazon \ac{s3}, que disponibiliza os dados de mercado agregados em arquivos diários ou mensais \cite{binancepublicdata}. São referentes ao mercado \textit{spot}, ou seja, o mercado de transações à vista, os arquivos são formados por pares de criptoativos e as respectivas métricas de transação entre ambos no período, correspondente a velas de mercado.
 
-No contexto do mercado de criptoativos, assim como em outros, as velas de mercado, \textit{candlesticks} ou \textit{klines}, são compostas por dados temporais que sintetizam os valores de negociação dos ativos. Entretanto, considerando o funcionamento ininterrupto do mercado, os valores de ``abertura'' e ``fechamento'' carecem de uma separação rígida. Por padronização, plataformas de investimento assumem o tempo de abertura de uma sessão virtual diária às 00:00 UTC (ou 00:01) e o fechamento às 23:59 UTC.
+Velas de mercado são uma forma de representação gráfica dos preços de um ativo que, segundo \citeonline{nison2001japanese}, é composta por dados de abertura, máxima, mínima e fechamento. Cada vela sintetiza a negociação de um intervalo de tempo, que pode ser intradiário, diário ou semanal, e o nome decorre da semelhança de cada linha do gráfico com uma vela e seu pavio.
 
-Assim, sob a limitação anterior, existe a seguinte formulação: tempo de abertura (\textit{open}) como o primeiro preço de negociação após a abertura da sessão; tempo de fechamento (\textit{close}) como o último preço de transação registrado no limite exato do encerramento do dia; valores de máximo e mínimo (\textit{high}/\textit{low}) como valores extremos de maior e menor preço negociado. Dessa forma, por meio dos arquivos utilizados, será possível obter essas informações, além do volume negociado.
+Na Binance, as velas são denominadas \textit{klines}. Segundo a documentação da Binance, trata-se de ``barras de \textit{kline}/\textit{candlestick} de um símbolo'', isto é, de um par de negociação, como BTCUSDT, sendo que ``os \textit{klines} são identificados de forma única pelo seu horário de abertura'' \cite[não paginado, tradução nossa]{binance2026klines}. Cada \textit{kline} é composto pelos seguintes campos: horário de abertura, preço de abertura, preço máximo, preço mínimo, preço de fechamento, volume, horário de fechamento, volume na moeda de cotação, número de negociações, volume de compra da ponta agressora no ativo-base, volume de compra da ponta agressora na moeda de cotação e um campo ignorado \cite{binance2026klines}. No presente trabalho, serão utilizadas velas diárias, obtidas a partir dos arquivos disponibilizados no repositório público de dados históricos da plataforma \cite{binancepublicdata}.
 
-Seguindo essa linha de raciocínio, a coleta será realizada em duas etapas. Primeiro, os pares disponíveis e os respectivos arquivos serão listados por meio de consultas paginadas ao \textit{bucket}, em que cada resposta indica, por meio de um \textit{token} de continuação, se há novos registros a serem obtidos. Em seguida, os arquivos compactados de cada par serão baixados e extraídos. Ressalta-se que os registros temporais são expressos em milissegundos até 2024 e em microssegundos a partir de 1º de janeiro de 2025 \cite{binancepublicdata}, sendo necessária a sua harmonização antes da conversão para data e hora.
+A coleta será realizada em duas etapas. Primeiro, os pares disponíveis e os respectivos arquivos serão listados por meio de consultas paginadas ao bucket, em que cada resposta indica, por meio de um token de continuação, se há novos registros a serem obtidos. Em seguida, os arquivos compactados de cada par serão baixados e extraídos. Ressalta-se que os registros temporais são expressos em milissegundos até 2024 e em microssegundos a partir de 1º de janeiro de 2025 \cite{binancepublicdata}, sendo necessária a sua harmonização antes da conversão para data e hora.
 
-A unidade de observação, portanto, será de acordo com a combinação de criptoativos e intervalo temporal. As informações serão coletadas para cada par de negociação em arquivos CSV (\textit{Comma-Separated Values}), posteriormente convertidos para o formato Parquet. Nesse fluxo, após a obtenção dos dados, eles serão organizados e tratados para o posterior processamento e uso.
+Diferentemente das bolsas de valores, que operam em pregões com horário definido de abertura e encerramento, o mercado de criptoativos funciona de forma ininterrupta, 24 horas por dia, todos os dias da semana. Por isso, não existe uma abertura ou um fechamento naturais, e o período de cada vela diária precisa ser definido por convenção. Na Binance, as velas diárias seguem o \ac{utc}, iniciando às 00:00 e encerrando às 23:59 de cada dia \cite{binance2026klines}. Assim, o preço de abertura corresponde ao primeiro negócio realizado após a meia-noite em \acs{utc}, e o preço de fechamento, ao último negócio antes da virada do dia. Há duas conclusões que podem ser retiradas desse fato, primeiramente, velas construídas com outro fuso horário apresentariam valores diferentes, e também que o preço de abertura de um dia tendencialmente será praticamente igual ao de fechamento do dia anterior, uma vez que não há interrupção nas negociações entre eles.
+
+Os arquivos de cada par de negociação, disponibilizados no formato \ac{csv}, serão convertidos para o formato Parquet, mais compacto e eficiente para consultas, e reunidos em uma base única, sobre a qual serão realizados o tratamento dos dados e as etapas seguintes do experimento.
+
+Serão considerados apenas os pares negociados contra o USDT, para que os preços de todos os criptoativos fiquem expressos na mesma unidade, atrelada ao dólar americano, e os seus retornos possam ser comparados entre si. As \textit{stablecoins}, cujo valor é atrelado a uma moeda fiduciária, serão excluídas, pois os seus preços praticamente não oscilam e, portanto, não teriam condições de atingir os retornos-alvo definidos.
 
 % -----------------------------------------------------------------------------
 \section{Construção das variáveis de decisão}
 \label{sec_construcao_das_variaveis}
 
-A construção das variáveis de decisão será realizada com base na adaptação metodológica proposta por \citeonline{silva2025tomada}, que estrutura o processo de previsão com base em variáveis auxiliares capazes de representar etapas de uma operação de investimento. No presente trabalho, essa lógica será aplicada aos dados do mercado de criptomoedas apresentados anteriormente. Dessa maneira, a partir dos preços de abertura, máxima, mínima e fechamento, serão criadas variáveis para simular operações de compra e venda dentro de uma janela temporal definida.
+Os procedimentos descritos nesta seção e na \autoref{sec_targets_e_refinamento} serão adaptados da metodologia adotada por \citeonline{silva2026tomada}. Para o seu processo de previsão, a autora cria variáveis auxiliares que representam as etapas de uma operação de investimento, sendo elas:
 
-A primeira variável construída será a compra, correspondente ao preço de abertura da vela posterior ao momento da análise. Ela representará o ponto teórico de entrada na operação, ou seja, o preço pelo qual o criptoativo seria adquirido em caso de potencial valorização. Em seguida, será criada a variável máximo atingido, que é o maior preço alcançado pelo criptoativo durante a janela de permanência do ativo. Dessa forma, seguindo a lógica adaptada de \citeonline{silva2025tomada}, será considerada uma janela temporal de quatro dias, que pode ser alterada com base na estratégia de investimento.
+\begin{alineas}
+    \item compra: preço de abertura do dia seguinte ao da análise, que representa o ponto teórico de entrada na operação, isto é, o momento em que o investidor adquire o ativo pelo preço do início do dia;
+    \item máximo atingido: maior preço alcançado pelo ativo em uma janela temporal definida pelo usuário, correspondente ao tempo de permanência tolerado pelo investidor, que no estudo da autora foi de quatro dias, e que indica o potencial máximo de ganho da operação;
+    \item venda: preço de saída da operação, que corresponde ao primeiro valor em que o \textit{target} é alcançado, caso ele seja atingido dentro da janela, ou ao preço de fechamento ao final da janela, caso contrário, simulando assim os cenários de sucesso e de insucesso;
+    \item resultado real: retorno efetivo da operação, calculado entre os preços de compra e de venda, base para avaliar a estratégia considerando também as perdas das operações que não atingiram o objetivo.
+\end{alineas}
 
-Nesse mesmo raciocínio, haverá mais duas variáveis: a venda e o resultado real. A primeira será o preço de saída da operação. A segunda será responsável por mensurar o retorno efetivo da operação simulada. A variável venda será definida conforme o desempenho do criptoativo dentro da janela temporal estabelecida, considerando o preço correspondente ao atingimento do retorno-alvo ou, caso esse retorno não seja alcançado, o preço de fechamento ao final do período analisado. Já o resultado real será calculado a partir da relação entre o preço de venda e o preço de compra, permitindo identificar se a operação simulada gerou ganho ou perda.
+No presente trabalho, essas variáveis serão aplicadas às velas diárias dos criptoativos obtidas na Binance, construídas a partir dos preços de abertura, máxima, mínima e fechamento. Assim, a compra corresponderá ao preço de abertura da vela diária seguinte à da análise, isto é, ao primeiro preço negociado após as 00:00 \acs{utc}, conforme a convenção apresentada na \autoref{sec_dados_da_pesquisa}. A janela de permanência será de quatro dias, como em \citeonline{silva2026tomada}, e pode ser alterada conforme a estratégia de investimento.
 
-Neste trabalho, serão testados retornos-alvo de 3\%, 4\% e 5\%, para a verificação da capacidade do modelo em identificar criptoativos com potencial de valorização em diferentes níveis de exigência. Por conseguinte, as variáveis serão definidas através de algoritmos parametrizados, por meio de bibliotecas de manipulação de dados em Python, como Pandas e NumPy, além do DuckDB, utilizado para consultas em SQL sobre a base consolidada. Elas serão uma etapa intermediária entre os dados brutos e a formulação do problema.
+Para a definição do \textit{target}, serão adotados retornos-alvo de 1\%, 2\% e 3\%. O cálculo das variáveis será implementado em Python, com as bibliotecas Pandas e NumPy, e as consultas à base consolidada serão feitas em \ac{sql} por meio do DuckDB.
 
 % -----------------------------------------------------------------------------
 \section{Targets e refinamento dos dados}
 \label{sec_targets_e_refinamento}
 
-Assim como as variáveis foram baseadas no trabalho de \citeonline{silva2025tomada}, a definição dos \textit{targets} também será. Dessa forma, eles têm como objetivo identificar se o retorno esperado será obtido dentro do período especificado. Desse modo, o \autoref{qua_atributos_calculados} apresenta os atributos calculados que serão utilizados como variáveis explicativas no treinamento do modelo e na classificação. Eles também foram fundamentados pelo trabalho de \citeonline{paiva2019decision}.
+O \textit{target}, tal qual em \citeonline{silva2026tomada}, é uma variável binária que assume o valor 1 quando o máximo atingido dentro da janela de permanência é igual ou superior ao preço de compra acrescido do retorno-alvo, e 0 caso contrário, conforme a \autoref{eq:target}:
+
+\begin{equation}
+    \label{eq:target}
+    \textit{target}_i =
+    \begin{cases}
+        1, & \text{se } \textit{Máx}_{i+1,\,i+4} \geq \textit{Compra}_i \times (1 + r) \\
+        0, & \text{caso contrário}
+    \end{cases}
+\end{equation}
+
+\noindent em que $\textit{Compra}_i$ é o preço de abertura da vela seguinte à vela $i$, $\textit{Máx}_{i+1,\,i+4}$ é o maior preço atingido na janela de quatro dias e $r$ é o retorno-alvo, de 1\%, 2\% ou 3\%. Quando o \textit{target} é atingido, a operação é encerrada no preço do alvo; caso contrário, no fechamento do último dia da janela.
+
+\citeonline{paiva2019decision} utilizam retornos logarítmicos e indicadores técnicos comuns a séries financeiras, com o fim de observar e explicar o comportamento dos ativos, de tal forma que tais indicadores também serão empregados no presente estudo, o \autoref{qua_atributos_calculados} detalha os indicadores.
 
 \begin{quadro}[htbp]
     \centering
@@ -156,72 +182,70 @@ Assim como as variáveis foram baseadas no trabalho de \citeonline{silva2025toma
         10 & $r_{10} = \ln(\textit{Máx}_{i-2} / \textit{Abert}_{i-2})$      & 21 & \textit{Chaikin A/D line} (máximo, mínimo, fechamento e volume) \\ \hline
         11 & $r_{11} = \ln(\textit{Máx}_{i-3} / \textit{Abert}_{i-3})$      & 22 & \textit{On balance volume} (fechamento e volume) \\ \hline
     \end{tabular}
-    \fontefigura{Adaptado de \citeonline{silva2025tomada}, com base em \citeonline{paiva2019decision}.}
+    \fontefigura{Adaptado de \citeonline{silva2026tomada}, com base em \citeonline{paiva2019decision}.}
     {\raggedright\fontsize{10}{12}\selectfont Nota: \textit{Abert}, \textit{Fech}, \textit{Máx} e \textit{Mín} referem-se, respectivamente, aos preços de abertura, fechamento, máximo e mínimo das velas de mercado dos criptoativos analisados; o volume refere-se ao volume negociado.\par}
     \end{minipage}
 \end{quadro}
 
-Em sua composição, são consideradas transformações logarítmicas entre preços de fechamento, abertura, máximas e mínimas, além de indicadores técnicos amplamente utilizados na análise de séries temporais financeiras, como \textit{Momentum}, \textit{Relative Strength Index}, \textit{Parabolic SAR}, \textit{Average True Range}, \textit{True Range}, \textit{Chaikin A/D Line} e \textit{On Balance Volume}. Com isso, a utilização dos atributos permite a representação de diferentes dimensões do comportamento dos criptoativos, como o retorno, a tendência, a volatilidade, a amplitude de preço e o volume negociado.
+Conforme \citeonline{ferreira2021artificial}, os métodos de seleção de \textit{features} são empregados em modelos para remover atributos sem importância e reduzir o número de variáveis de entrada. Como os atributos não serão padronizados, conforme exposto na \autoref{sec_treinamento_e_classificacao}, a seleção será realizada sobre os atributos em sua escala original. Com menos variáveis de entrada, reduz-se também o risco de \textit{overfitting}, apresentado na \autoref{subsec_adaboost_funcionamento_e_caracteristicas}.
 
-Em sequência à determinação dos atributos anteriores, ocorrerá a seleção das \textit{features}. Essa etapa tem como finalidade a identificação, entre as variáveis calculadas, das que apresentam maior relevância para o processo de classificação quanto ao atingimento dos retornos-alvo especificados. Por meio dela, ocorre a eliminação de atributos redundantes, reduzindo a dimensionalidade da base e a presença de ruídos que possam comprometer o desempenho do modelo.
-
-Seguindo a mesma estrutura metodológica de \citeonline{silva2025tomada}, a escolha das \textit{features} será realizada antes do treinamento do algoritmo, para que o \acs{adaboost} receba um conjunto consistente de variáveis. Por conseguinte, espera-se uma melhora na capacidade de generalização do classificador, tornando o processo mais robusto para a formação do portfólio resultante. Isso evita o chamado \textit{overfitting}, que consiste no ajuste excessivo do modelo aos dados de treinamento, incluindo padrões não relevantes.
-
-Através da seleção das \textit{features}, será possível a organização das variáveis em diferentes grupos, representados pelas letras X e Y. O primeiro corresponde às entradas e o segundo, às saídas. Eles serão os insumos utilizados pelo algoritmo de aprendizado de máquina para a identificação dos padrões e aprendizado. Para tal, será adotada uma codificação binária em que 1 representa o sucesso no alcance do \textit{target} e 0, o fracasso, nos valores de saída (em Y).
+Após a seleção das \textit{features}, os dados serão organizados em dois conjuntos: X, composto pelos atributos selecionados, que serão as variáveis de entrada do modelo, e Y, correspondente ao \textit{target} definido na \autoref{eq:target}, que será a variável de saída. Durante o treinamento, o algoritmo de aprendizado de máquina utilizará X para identificar os padrões associados aos valores de Y, isto é, ao sucesso (1) ou ao fracasso (0) no alcance do retorno-alvo.
 
 % -----------------------------------------------------------------------------
 \section{Treinamento e classificação}
 \label{sec_treinamento_e_classificacao}
 
-Por meio do resultado das fases anteriores, será possível o treinamento do modelo. Ele será realizado por meio de janelas deslizantes, para o ajuste do algoritmo em períodos históricos sucessivos. Em outras palavras, em vez de misturar os dados, o modelo utilizará dados mais distantes cronologicamente para o aprendizado e os mais recentes para os testes. Essa estratégia busca preservar a ordem temporal dos dados e simular uma situação próxima ao processo real de decisão, em que apenas informações passadas estão disponíveis no momento da classificação.
+O treinamento do \acs{adaboost} seguirá um esquema de janelas deslizantes. A cada passo, o modelo é ajustado com um bloco de observações passadas e utilizado para classificar o período imediatamente seguinte; em seguida, a janela avança no tempo e o procedimento se repete. Ao contrário de uma divisão aleatória entre treino e teste, esse esquema respeita a ordem cronológica das séries e reproduz a situação de um investidor real, que, no momento da decisão, dispõe apenas do histórico já observado.
 
-Precedendo cada uma das etapas de treinamento, os atributos serão padronizados dentro de cada janela deslizante, utilizando apenas as estatísticas do respectivo conjunto de treinamento, o que impede que informações dos conjuntos de teste interfiram no processo. Ressalta-se que essa etapa não é um requisito do \acs{adaboost}: ao empregar árvores de decisão de um nível (\textit{decision stumps}) como classificadores fracos, configuração padrão de sua implementação no Scikit-learn, o algoritmo define suas divisões apenas pela ordenação dos valores de cada atributo, sendo, portanto, insensível à escala. A padronização é mantida para que os atributos fiquem em escalas comparáveis na etapa de seleção de \textit{features} e para preservar a consistência com o fluxo metodológico de referência. Essa lógica segue a essência do procedimento adotado por \citeonline{silva2025tomada}, que utiliza janelas deslizantes, padronização dos dados e separação entre variáveis de entrada e variável-alvo para treinar modelos de classificação voltados ao atingimento de \textit{targets}.
+Seguindo \citeonline{paiva2019decision} e \citeonline{silva2026tomada}, serão testados três tamanhos de janela de treinamento, com 60, 75 e 90 observações diárias, para avaliar o efeito de diferentes extensões do histórico sobre o desempenho do classificador. A janela de treinamento indica a quantidade de dados históricos utilizada para ajustar o modelo e é distinta da janela de permanência de quatro dias, que define o prazo para que o ativo atinja o retorno-alvo.
 
-O modelo \textit{\acl{adaboost}} (\acs{adaboost}) será usado na classificação dos criptoativos conforme sua capacidade de atingir os alvos de retorno especificados. As variáveis explicativas serão compostas pelos atributos calculados, enquanto a variável-alvo terá valor binário. Após esse processo, o sinal de potencial valorização tornará um ativo candidato ou não à composição da carteira. Portanto, a classificação será um filtro de quais criptomoedas devem ser escolhidas.
+Como o \textit{target} de cada observação depende dos preços máximos dos quatro dias seguintes, as quatro observações mais recentes ainda não têm o \textit{target} conhecido na data da decisão. Por isso, o modelo utilizado na decisão tomada ao fim do dia $t$ será treinado apenas com observações até o dia $t-4$, cujos resultados já estão disponíveis, e as janelas de 60, 75 e 90 observações terminarão quatro dias antes da data da previsão. A classificação do dia $t$, por sua vez, utilizará apenas atributos calculados com dados disponíveis até esse dia. O mesmo cuidado será aplicado à escolha mensal das configurações: na etapa \textit{in-sample}, serão consideradas apenas as operações já encerradas até a data da escolha.
 
-As etapas de seleção de \textit{features}, normalização, treinamento do modelo \acs{adaboost}, ajuste de parâmetros e avaliação das métricas de classificação serão conduzidas com apoio da biblioteca Scikit-learn. Essa biblioteca será utilizada por reunir recursos consolidados para a construção de fluxos de aprendizado de máquina, permitindo a aplicação de métodos de pré-processamento, seleção de variáveis, treinamento de classificadores e mensuração do desempenho.
+A escolha da configuração utilizada seguirá o procedimento de \citeonline{paiva2019decision}. A cada mês, as configurações candidatas, formadas pelas combinações dos parâmetros testados, como o tamanho da janela de treinamento e o da janela de estimação da otimização, serão simuladas sobre os dados do próprio mês, na etapa \textit{in-sample}, e aquela que obtiver o maior retorno acumulado será aplicada no mês seguinte, na etapa \textit{out-of-sample}. Com isso, os parâmetros são reavaliados mensalmente e as decisões de cada mês são tomadas apenas com informações já disponíveis, o que reduz o risco de \textit{data snooping}. No presente trabalho, porém, os retornos-alvo de 1\%, 2\% e 3\% não farão parte dessa escolha, sendo avaliados separadamente, por constituírem uma das variáveis manipuladas do experimento.
+
+Diferentemente de \citeonline{silva2026tomada}, que padronizou os atributos antes de cada etapa de treinamento por empregar modelos sensíveis à escala das variáveis, como redes neurais e \textit{Support Vector Classifier}, o presente trabalho não aplicará essa etapa. Isso porque o \acs{adaboost} utiliza, em sua configuração padrão no Scikit-learn, árvores de decisão de um nível (\textit{decision stumps}) como classificadores fracos \cite{sklearn2026adaboost}, e modelos baseados em árvores são invariantes a transformações monótonas das variáveis preditoras, como a padronização, pois definem suas divisões apenas pela ordenação dos valores de cada atributo \cite{buhlmann2007boosting}. Mantêm-se, contudo, a lógica de janelas deslizantes e a separação entre variáveis de entrada e variável-alvo adotadas pela autora.
+
+Os ativos aos quais o \acs{adaboost} atribuir o valor 1 seguirão para a otimização da carteira, descrita na \autoref{sec_otimizacao_da_carteira}. A seleção de \textit{features}, o treinamento do \acs{adaboost} e o cálculo das métricas de classificação serão implementados com a biblioteca Scikit-learn.
 
 % -----------------------------------------------------------------------------
 \section{Otimização da carteira}
 \label{sec_otimizacao_da_carteira}
 
-De acordo com os resultados da etapa de classificação, as criptomoedas indicadas pelo \acs{adaboost} como aptas a atingirem os \textit{targets} estabelecidos serão submetidas ao processo de formação de carteira. Seguindo a lógica metodológica de \citeonline{paiva2019decision}, também adotada por \citeonline{silva2025tomada}, o modelo de aprendizado de máquina será responsável pela pré-seleção dos ativos, enquanto a alocação dos pesos será realizada posteriormente por meio do modelo de média-variância de Markowitz.
+A divisão de tarefas segue a proposta de \citeonline{paiva2019decision}, também adotada por \citeonline{silva2026tomada}: o modelo de aprendizado de máquina decide quais ativos entram na carteira, e o modelo de média-variância de Markowitz decide quanto do capital será destinado a cada um. Para definir os pesos, a otimização utilizará os retornos históricos dos ativos selecionados e a matriz de covariância entre eles, conforme a teoria de média-variância apresentada na \autoref{sec_teoria_moderna_de_portfolio}.
 
-A partir do exposto, tornam-se claras as duas etapas envolvidas no processo decisório para a construção do portfólio: primeiro, a identificação dos criptoativos com maior potencial de valorização; em seguida, a definição da proporção de capital a ser alocada em cada um deles. A otimização será conduzida com base nos retornos históricos dos ativos selecionados e na matriz de covariância entre eles, de modo a considerar não apenas o desempenho individual de cada criptoativo. Essa etapa buscará determinar a combinação de pesos capaz de equilibrar retorno esperado e risco, conforme os fundamentos do modelo de média-variância.
+A otimização será realizada em duas versões, como em \citeonline{silva2026tomada}. Na versão de mínima variância, os pesos serão definidos de modo a minimizar a variância total da carteira, sem a maximização explícita do retorno esperado. Na versão de máximo Sharpe, os pesos serão definidos de modo a maximizar a relação entre o retorno excedente e o risco da carteira, medida pelo índice de Sharpe apresentado na \autoref{eq:indice_sharpe}.
 
-No contexto deste trabalho, a otimização será realizada dentro das janelas temporais definidas. Com isso, evita-se a incorporação de dados futuros no processo decisório, preservando a lógica do processo de decisão. A carteira resultante será a integração entre a capacidade classificatória do aprendizado de máquina e a lógica de diversificação do modelo de média-variância. Por conseguinte, torna-se relevante a avaliação e a comparação entre diferentes \textit{baselines}, ou seja, estratégias comparativas para avaliação do modelo.
+Na formulação do problema, adota-se, como em \citeonline{paiva2019decision}, a ausência de ativo livre de risco: as carteiras são compostas exclusivamente por criptoativos, e a taxa livre de risco é considerada nula no cálculo do índice de Sharpe. Os pesos são restritos ao intervalo entre 0 e 1 e devem somar 1, o que impede a venda a descoberto \cite{paiva2019decision,silva2026tomada}, restrição que corresponde à própria dinâmica do mercado \textit{spot}, no qual só é possível vender ativos efetivamente adquiridos. Os retornos esperados e a matriz de covariância serão estimados com janelas de 75, 90 e 105 dias anteriores à data de decisão, valores testados por \citeonline{paiva2019decision}, e a janela utilizada em cada mês será definida pelo mesmo procedimento de escolha mensal descrito na \autoref{sec_treinamento_e_classificacao}.
+
+A carteira será recalculada diariamente, a partir dos sinais emitidos na data anterior. Seguindo \citeonline{silva2026tomada}, cada posição poderá permanecer aberta por até quatro dias, conforme a janela de permanência, e não será aberta uma nova posição em um ativo enquanto a anterior não for encerrada, seja pelo atingimento do \textit{target}, seja pelo fim da janela. Também serão adotadas as regras de contingência da autora: quando nenhum ativo for selecionado, não haverá formação de carteira naquela data; quando apenas um ativo for selecionado, ele receberá todo o capital; e, quando o histórico disponível for insuficiente para a estimação ou o otimizador não convergir, o capital será distribuído igualmente entre os ativos selecionados.
 
 % -----------------------------------------------------------------------------
 \section{Avaliação e comparação entre baselines}
 \label{sec_avaliacao_e_baselines}
 
-A avaliação dos resultados será feita através da comparação entre diferentes estratégias de formação de carteira. Isso tem como intuito verificar se a combinação proposta entre o algoritmo de aprendizado de máquina e a otimização do portfólio tem a capacidade de produzir resultados superiores a outras mais simplistas. Da mesma forma que \citeonline{paiva2019decision} e \citeonline{silva2025tomada}, a análise não estará restrita ao desempenho isolado do classificador, mas também à formação das carteiras com base nos sinais gerados.
+Para avaliar o modelo proposto, os seus resultados serão comparados aos de diferentes estratégias de formação de carteira, para verificar se a combinação entre o \acs{adaboost} e a otimização de Markowitz supera alternativas mais simples.
 
-Em \citeonline{paiva2019decision}, a proposta principal combina \acs{svm} e modelo de média-variância, sendo comparada com estratégias alternativas, como \acs{svm} + 1/N, seleção aleatória + \acs{mv} e o desempenho do índice de mercado. De forma semelhante, \citeonline{silva2025tomada} estrutura a comparação entre diferentes \textit{baselines}. Já no presente trabalho, a comparação será adaptada ao mercado de criptoativos e terá cinco estratégias: \textit{Buy-hold}, \acs{adaboost} + 1/N, \textit{Naive} + 1/N, \textit{Naive} + Markowitz e \acs{adaboost} + Markowitz.
+\citeonline{paiva2019decision} compararam a sua proposta principal, que combina \acs{svm} e média-variância, com alternativas como \acs{svm} + 1/N, seleção aleatória + \acs{mv} e o próprio índice de mercado, e \citeonline{silva2026tomada} adotou uma estrutura de comparação semelhante. Adaptando essa lógica ao mercado de criptoativos, o presente trabalho comparará cinco estratégias: \textit{Buy-hold}, \acs{adaboost} + 1/N, \textit{Naive} + 1/N, \textit{Naive} + Markowitz e \acs{adaboost} + Markowitz, sendo as duas últimas avaliadas nas versões de mínima variância e de máximo Sharpe, conforme a \autoref{sec_otimizacao_da_carteira}.
 
-\subsection{Buy-hold}
-\label{subsec_buy_hold}
+Nas estratégias \textit{naive}, a seleção dos ativos será feita de forma aleatória, sem o uso dos sinais do classificador, a exemplo da estratégia aleatória que \citeonline{silva2026tomada} utilizou como referência para verificar se os sinais dos modelos rendem mais do que um sorteio. Seguindo \citeonline{paiva2019decision}, a quantidade de ativos sorteados em cada data será igual à quantidade selecionada pelo \acs{adaboost} na mesma data, para que as estratégias difiram apenas no critério de seleção. Como o resultado depende do sorteio, a simulação será repetida 51 vezes, e a mediana dos resultados será adotada como o desempenho esperado da estratégia \cite{paiva2019decision}.
 
-A estratégia \textit{buy-hold} será utilizada como referência passiva de investimento. Nela, as criptomoedas definidas para análise serão compradas no início do período de avaliação e mantidas até o final, sem a realização de rebalanceamento ou otimização. Isso busca representar uma alternativa simples, baseada apenas na permanência dos ativos no horizonte analisado.
+Assim como em \citeonline{paiva2019decision} e \citeonline{silva2026tomada}, os resultados serão analisados sob duas perspectivas, conforme previsto no desenho do experimento. A primeira avalia o classificador, por meio de acurácia, precisão, \textit{recall}, \textit{F1-score} e \ac{rocauc}. A segunda avalia as carteiras, por meio de indicadores financeiros como o retorno acumulado e o retorno médio.
 
-\subsection{\acs{adaboost} + 1/N}
-\label{subsec_adaboost_1n}
+Para aproximar a simulação de uma operação real, o desempenho financeiro das carteiras será calculado em duas versões: sem custos de transação e com o desconto da taxa cobrada pela Binance no mercado \textit{spot}, de 0,1\% por ordem para usuários regulares \cite{binance2026taxas}. Como cada operação envolve uma compra e uma venda, o custo total é de aproximadamente 0,2\% por operação, valor relevante diante de retornos-alvo de 1\%, 2\% e 3\%. O procedimento segue \citeonline{paiva2019decision}, que mostraram que a inclusão de custos de transação pode reduzir de forma expressiva o retorno acumulado das estratégias.
 
-Essa estratégia busca combinar o algoritmo \acs{adaboost} com a distribuição igualitária do capital, sem a otimização por pesos. Portanto, a regra 1/N será seguida, em que N representa a quantidade de criptoativos selecionados para a carteira. Essa configuração permite avaliar especificamente a contribuição do modelo de aprendizado de máquina na etapa de escolha dos ativos, removendo o efeito da otimização de Markowitz. Portanto, caso essa estratégia apresente um bom desempenho, haverá indícios de que os sinais produzidos pelo \acs{adaboost} agregam informações relevantes.
+\subsection{Estratégias de referência}
+\label{subsec_estrategias_referencia}
 
-\subsection{Naive + 1/N}
-\label{subsec_naive_1n}
+As estratégias de referência (\textit{baselines}) adotadas para a comparação são:
 
-A estratégia \textit{naive} + 1/N corresponderá a uma abordagem simples, sem aplicação de aprendizado de máquina e sem otimização de pesos. A estratégia \textit{naive} representa uma abordagem básica de comparação, na qual a formação da carteira não depende de um modelo preditivo. Ela permite avaliar se o uso do \acs{adaboost} realmente melhora a seleção dos criptoativos em relação a uma alternativa mais simples. Nessa configuração, os criptoativos elegíveis serão alocados de forma igualitária na carteira, sem que haja um processo prévio de classificação baseado no \acs{adaboost}. A função dessa \textit{baseline} é representar uma estratégia ingênua de diversificação, na qual o investidor distribui o capital de maneira uniforme entre os ativos disponíveis.
-
-\subsection{Naive + Markowitz}
-\label{subsec_naive_markowitz}
-
-A combinação \textit{Naive} + Markowitz manterá a lógica de seleção sem aprendizado de máquina, mas utilizará o modelo de média-variância para definir os pesos dos ativos na carteira. Nesse caso, a escolha dos criptoativos não será orientada pelos sinais do \acs{adaboost}, porém a distribuição do capital será otimizada com base nos retornos históricos e na matriz de covariância dos ativos. Dessa forma, torna-se possível a avaliação do efeito isolado da otimização de Markowitz.
+\begin{alineas}
+    \item \textit{buy-hold}: referência passiva de investimento, em que as criptomoedas definidas para análise são compradas no início do período de avaliação e mantidas até o final, sem rebalanceamento ou otimização;
+    \item \acs{adaboost} + 1/N: combina a seleção dos ativos pelo \acs{adaboost} com a distribuição igualitária do capital, em que N representa a quantidade de criptoativos selecionados, e isola a contribuição do modelo de aprendizado de máquina na escolha dos ativos, sem o efeito da otimização de Markowitz;
+    \item \textit{naive} + 1/N: abordagem ingênua de diversificação, sem aprendizado de máquina e sem otimização, em que os criptoativos são sorteados e o capital é distribuído de forma igualitária entre eles, e serve de parâmetro para verificar se o \acs{adaboost} melhora a seleção dos ativos;
+    \item \textit{naive} + Markowitz: mantém a seleção aleatória, mas define os pesos pelo modelo de média-variância, nas versões de mínima variância e de máximo Sharpe, e mede o efeito isolado da otimização de Markowitz.
+\end{alineas}
 
 \subsection{\acs{adaboost} + Markowitz}
 \label{subsec_adaboost_markowitz}
 
-Sendo essa a estratégia principal do trabalho, o \acs{adaboost} será utilizado para classificar os criptoativos conforme sua probabilidade de atingir os retornos-alvo definidos, e os ativos selecionados serão posteriormente submetidos à otimização pelo modelo de média-variância de Markowitz. Essa configuração permitirá avaliar se a integração entre classificação supervisionada e alocação por média-variância é capaz de gerar uma carteira com desempenho superior às demais estratégias simplistas.
-
-Por fim, conforme sintetizado na etapa de desenho do experimento, a etapa final de avaliação usará diferentes métricas. Ela será realizada em duas dimensões complementares: a primeira voltada ao desempenho do classificador e a segunda voltada ao desempenho financeiro da carteira formada. Isso será feito por meio de métricas como acurácia, \textit{recall}, \textit{F1-score} e ROC-AUC, além de indicadores como retorno acumulado e retorno médio.
+Na estratégia principal do trabalho, o \acs{adaboost} seleciona os criptoativos classificados como capazes de atingir o retorno-alvo, e os pesos desses ativos são definidos pela otimização de Markowitz, nas versões de mínima variância e de máximo Sharpe. Por reunir as duas etapas, é a estratégia que responde diretamente ao problema de pesquisa apresentado na \autoref{sec_problema_de_pesquisa}.

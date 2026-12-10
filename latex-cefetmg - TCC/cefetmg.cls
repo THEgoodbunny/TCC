@@ -362,16 +362,8 @@
     \renewcommand{\subsubsectionautorefname}{Subsubse\c{c}\~ao}
     \renewcommand{\paragraphautorefname}{Subse\c{c}\~ao}
     \renewcommand{\algorithmautorefname}{Algoritmo}
-    \renewcommand{\backrefpagesname}{Citado na(s) p\'agina(s):~}
-    \renewcommand*{\backrefalt}[4]{%
-        \ifcase #1
-            Nenhuma cita\c{c}\~ao no texto.
-        \or
-            Citado na p\'agina #2.
-        \else
-            Citado #1 vezes nas p\'aginas #2.
-        \fi
-    }
+    \renewcommand{\backrefpagesname}{}
+    \renewcommand*{\backrefalt}[4]{}
 }
 
 % -----------------------------------------------------------------------------

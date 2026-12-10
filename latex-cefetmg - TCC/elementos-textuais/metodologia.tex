@@ -61,7 +61,7 @@ Como exposto na \autoref{sec_tomada_de_decisao_no_mercado_financeiro}, a premiss
             \node[titulo] (t3) at (\colC,\linA) {Construção de variáveis};
             \node[corpo] (c3) at (t3.south) {%
                 \textbullet~Variáveis de decisão: compra, máximo atingido, venda e resultado real.\\[1mm]
-                \textbullet~Janela de permanência de quatro dias.};
+                \textbullet~Janela de permanência de um dia.};
 
             % Linha 2
             \node[titulo] (t4) at (\colC,\linB) {Definição do \textit{target}};
@@ -75,7 +75,9 @@ Como exposto na \autoref{sec_tomada_de_decisao_no_mercado_financeiro}, a premiss
             \node[titulo] (t6) at (\colA,\linB) {Treinamento do modelo};
             \node[corpo] (c6) at (t6.south) {%
                 \textbullet~Janelas deslizantes.\\[1mm]
-                \textbullet~\textit{Adaptive Boosting} (AdaBoost).};
+                \textbullet~Com e sem padronização dos atributos.\\[1mm]
+                \textbullet~\textit{Adaptive Boosting} (AdaBoost).\\[1mm]
+                \textbullet~\textit{Grid search} dos hiperparâmetros.};
 
             % Linha 3
             \node[titulo] (t7) at (\colA,\linC) {Formação da carteira};
@@ -92,7 +94,7 @@ Como exposto na \autoref{sec_tomada_de_decisao_no_mercado_financeiro}, a premiss
             \draw[seta] (c2.east) -- (c3.west);
             \draw[seta] (c3.south) -- (t4.north);
             \draw[seta] (c4.west) -- (c5.east);
-            \draw[seta] (c5.west) -- (c6.east);
+            \draw[seta] (c5.west) -- (c5.west -| c6.east);
             \draw[seta] (c6.south) -- (t7.north);
             \draw[seta] (c7.east) -- (c8.west);
         \end{tikzpicture}%
@@ -108,7 +110,7 @@ Como exposto na \autoref{sec_tomada_de_decisao_no_mercado_financeiro}, a premiss
 \section{Dados da pesquisa}
 \label{sec_dados_da_pesquisa}
 
-Os dados utilizados serão provenientes da corretora Binance, a escolha se deve ao entendimento de que a Binance possui dados públicos com uma das séries históricas mais abrangentes entre as opções existentes, contando com dados desde agosto de 2017, poucas semanas após o início de suas operações. Tais dados são provenientes do repositório público de dados históricos da plataforma, hospedado em um \textit{bucket} do Amazon \ac{s3}, que disponibiliza os dados de mercado agregados em arquivos diários ou mensais \cite{binancepublicdata}. São referentes ao mercado \textit{spot}, ou seja, o mercado de transações à vista, os arquivos são formados por pares de criptoativos e as respectivas métricas de transação entre ambos no período, correspondente a velas de mercado.
+Os dados utilizados serão provenientes da corretora Binance, a escolha se deve ao entendimento de que a Binance possui dados públicos com uma das séries históricas mais abrangentes entre as opções existentes, contando com dados desde agosto de 2017, poucas semanas após o início de suas operações. O presente trabalho utilizará os dados a partir de 2019. Tais dados são provenientes do repositório público de dados históricos da plataforma, hospedado em um \textit{bucket} do Amazon \ac{s3}, que disponibiliza os dados de mercado agregados em arquivos diários ou mensais \cite{binancepublicdata}. São referentes ao mercado \textit{spot}, ou seja, o mercado de transações à vista, os arquivos são formados por pares de criptoativos e as respectivas métricas de transação entre ambos no período, correspondente a velas de mercado.
 
 Velas de mercado são uma forma de representação gráfica dos preços de um ativo que, segundo \citeonline{nison2001japanese}, é composta por dados de abertura, máxima, mínima e fechamento. Cada vela sintetiza a negociação de um intervalo de tempo, que pode ser intradiário, diário ou semanal, e o nome decorre da semelhança de cada linha do gráfico com uma vela e seu pavio.
 
@@ -120,7 +122,7 @@ Diferentemente das bolsas de valores, que operam em pregões com horário defini
 
 Os arquivos de cada par de negociação, disponibilizados no formato \ac{csv}, serão convertidos para o formato Parquet, mais compacto e eficiente para consultas, e reunidos em uma base única, sobre a qual serão realizados o tratamento dos dados e as etapas seguintes do experimento.
 
-Serão considerados apenas os pares negociados contra o USDT, para que os preços de todos os criptoativos fiquem expressos na mesma unidade, atrelada ao dólar americano, e os seus retornos possam ser comparados entre si. As \textit{stablecoins}, cujo valor é atrelado a uma moeda fiduciária, serão excluídas, pois os seus preços praticamente não oscilam e, portanto, não teriam condições de atingir os retornos-alvo definidos.
+Serão considerados apenas os pares negociados contra o USDT, para que os preços de todos os criptoativos fiquem expressos na mesma unidade, atrelada ao dólar americano, e os seus retornos possam ser comparados entre si. As \textit{stablecoins}, cujo valor é atrelado a uma moeda fiduciária, serão excluídas, pois os seus preços praticamente não oscilam e, portanto, não teriam condições de atingir os retornos-alvo definidos. Entre os pares restantes, serão selecionados os 40 criptoativos com maior volume de negociação, medido pelo volume na moeda de cotação, isto é, em USDT, o que permite comparar diretamente ativos com preços muito diferentes. A ordenação será feita com base no volume acumulado ao longo de todo o período analisado.
 
 % -----------------------------------------------------------------------------
 \section{Construção das variáveis de decisão}
@@ -135,9 +137,9 @@ Os procedimentos descritos nesta seção e na \autoref{sec_targets_e_refinamento
     \item resultado real: retorno efetivo da operação, calculado entre os preços de compra e de venda, base para avaliar a estratégia considerando também as perdas das operações que não atingiram o objetivo.
 \end{alineas}
 
-No presente trabalho, essas variáveis serão aplicadas às velas diárias dos criptoativos obtidas na Binance, construídas a partir dos preços de abertura, máxima, mínima e fechamento. Assim, a compra corresponderá ao preço de abertura da vela diária seguinte à da análise, isto é, ao primeiro preço negociado após as 00:00 \acs{utc}, conforme a convenção apresentada na \autoref{sec_dados_da_pesquisa}. A janela de permanência será de quatro dias, como em \citeonline{silva2026tomada}, e pode ser alterada conforme a estratégia de investimento.
+No presente trabalho, essas variáveis serão aplicadas às velas diárias dos criptoativos obtidas na Binance, construídas a partir dos preços de abertura, máxima, mínima e fechamento. Assim, a compra corresponderá ao preço de abertura da vela diária seguinte à da análise, isto é, ao primeiro preço negociado após as 00:00 \acs{utc}, conforme a convenção apresentada na \autoref{sec_dados_da_pesquisa}. A janela de permanência será de um dia, menor que os quatro dias adotados por \citeonline{silva2026tomada}, e pode ser alterada conforme a estratégia de investimento.
 
-Para a definição do \textit{target}, serão adotados retornos-alvo de 1\%, 2\% e 3\%. O cálculo das variáveis será implementado em Python, com as bibliotecas Pandas e NumPy, e as consultas à base consolidada serão feitas em \ac{sql} por meio do DuckDB.
+Para a definição do \textit{target}, serão adotados retornos-alvo de 1\%, 2\% e 3\%, cada um correspondendo a uma simulação separada, conforme a \autoref{sec_targets_e_refinamento}. O cálculo das variáveis será implementado em Python, com as bibliotecas Pandas e NumPy, e as consultas à base consolidada serão feitas em \ac{sql} por meio do DuckDB.
 
 % -----------------------------------------------------------------------------
 \section{Targets e refinamento dos dados}
@@ -149,12 +151,14 @@ O \textit{target}, tal qual em \citeonline{silva2026tomada}, é uma variável bi
     \label{eq:target}
     \textit{target}_i =
     \begin{cases}
-        1, & \text{se } \textit{Máx}_{i+1,\,i+4} \geq \textit{Compra}_i \times (1 + r) \\
+        1, & \text{se } \textit{Máx}_{i+1} \geq \textit{Compra}_i \times (1 + r) \\
         0, & \text{caso contrário}
     \end{cases}
 \end{equation}
 
-\noindent em que $\textit{Compra}_i$ é o preço de abertura da vela seguinte à vela $i$, $\textit{Máx}_{i+1,\,i+4}$ é o maior preço atingido na janela de quatro dias e $r$ é o retorno-alvo, de 1\%, 2\% ou 3\%. Quando o \textit{target} é atingido, a operação é encerrada no preço do alvo; caso contrário, no fechamento do último dia da janela.
+\noindent em que $\textit{Compra}_i$ é o preço de abertura da vela seguinte à vela $i$, $\textit{Máx}_{i+1}$ é o maior preço atingido nessa vela seguinte, que corresponde à janela de permanência de um dia, e $r$ é o retorno-alvo, de 1\%, 2\% ou 3\%. Quando o \textit{target} é atingido, a operação é encerrada no preço do alvo; caso contrário, no fechamento desse mesmo dia.
+
+Cada retorno-alvo dará origem a uma simulação independente. Para cada valor de $r$, o \textit{target} será recalculado, o \acs{adaboost} será treinado e avaliado novamente e as carteiras serão formadas e comparadas às estratégias de referência. Assim, o experimento será executado três vezes, sobre os mesmos dados, período e configurações, variando apenas o retorno-alvo, e os resultados das três simulações serão comparados ao final.
 
 \citeonline{paiva2019decision} utilizam retornos logarítmicos e indicadores técnicos comuns a séries financeiras, com o fim de observar e explicar o comportamento dos ativos, de tal forma que tais indicadores também serão empregados no presente estudo, o \autoref{qua_atributos_calculados} detalha os indicadores.
 
@@ -187,7 +191,7 @@ O \textit{target}, tal qual em \citeonline{silva2026tomada}, é uma variável bi
     \end{minipage}
 \end{quadro}
 
-Conforme \citeonline{ferreira2021artificial}, os métodos de seleção de \textit{features} são empregados em modelos para remover atributos sem importância e reduzir o número de variáveis de entrada. Como os atributos não serão padronizados, conforme exposto na \autoref{sec_treinamento_e_classificacao}, a seleção será realizada sobre os atributos em sua escala original. Com menos variáveis de entrada, reduz-se também o risco de \textit{overfitting}, apresentado na \autoref{subsec_adaboost_funcionamento_e_caracteristicas}.
+Conforme \citeonline{ferreira2021artificial}, os métodos de seleção de \textit{features} são empregados em modelos para remover atributos sem importância e reduzir o número de variáveis de entrada. Como a padronização, quando aplicada, ocorrerá apenas na etapa de treinamento, conforme exposto na \autoref{sec_treinamento_e_classificacao}, a seleção será realizada sobre os atributos em sua escala original. Com menos variáveis de entrada, reduz-se também o risco de \textit{overfitting}, apresentado na \autoref{subsec_adaboost_funcionamento_e_caracteristicas}.
 
 Após a seleção das \textit{features}, os dados serão organizados em dois conjuntos: X, composto pelos atributos selecionados, que serão as variáveis de entrada do modelo, e Y, correspondente ao \textit{target} definido na \autoref{eq:target}, que será a variável de saída. Durante o treinamento, o algoritmo de aprendizado de máquina utilizará X para identificar os padrões associados aos valores de Y, isto é, ao sucesso (1) ou ao fracasso (0) no alcance do retorno-alvo.
 
@@ -197,13 +201,13 @@ Após a seleção das \textit{features}, os dados serão organizados em dois con
 
 O treinamento do \acs{adaboost} seguirá um esquema de janelas deslizantes. A cada passo, o modelo é ajustado com um bloco de observações passadas e utilizado para classificar o período imediatamente seguinte; em seguida, a janela avança no tempo e o procedimento se repete. Ao contrário de uma divisão aleatória entre treino e teste, esse esquema respeita a ordem cronológica das séries e reproduz a situação de um investidor real, que, no momento da decisão, dispõe apenas do histórico já observado.
 
-Seguindo \citeonline{paiva2019decision} e \citeonline{silva2026tomada}, serão testados três tamanhos de janela de treinamento, com 60, 75 e 90 observações diárias, para avaliar o efeito de diferentes extensões do histórico sobre o desempenho do classificador. A janela de treinamento indica a quantidade de dados históricos utilizada para ajustar o modelo e é distinta da janela de permanência de quatro dias, que define o prazo para que o ativo atinja o retorno-alvo.
+Seguindo \citeonline{paiva2019decision} e \citeonline{silva2026tomada}, serão testados três tamanhos de janela de treinamento, com 60, 75 e 90 observações diárias, para avaliar o efeito de diferentes extensões do histórico sobre o desempenho do classificador. A janela de treinamento indica a quantidade de dados históricos utilizada para ajustar o modelo e é distinta da janela de permanência de um dia, que define o prazo para que o ativo atinja o retorno-alvo.
 
-Como o \textit{target} de cada observação depende dos preços máximos dos quatro dias seguintes, as quatro observações mais recentes ainda não têm o \textit{target} conhecido na data da decisão. Por isso, o modelo utilizado na decisão tomada ao fim do dia $t$ será treinado apenas com observações até o dia $t-4$, cujos resultados já estão disponíveis, e as janelas de 60, 75 e 90 observações terminarão quatro dias antes da data da previsão. A classificação do dia $t$, por sua vez, utilizará apenas atributos calculados com dados disponíveis até esse dia. O mesmo cuidado será aplicado à escolha mensal das configurações: na etapa \textit{in-sample}, serão consideradas apenas as operações já encerradas até a data da escolha.
+Como o \textit{target} de cada observação depende do preço máximo do dia seguinte, a observação mais recente ainda não tem o \textit{target} conhecido na data da decisão. Por isso, o modelo utilizado na decisão tomada ao fim do dia $t$ será treinado apenas com observações até o dia $t-1$, cujos resultados já estão disponíveis, e as janelas de 60, 75 e 90 observações terminarão um dia antes da data da previsão. A classificação do dia $t$, por sua vez, utilizará apenas atributos calculados com dados disponíveis até esse dia. O mesmo cuidado será aplicado à escolha mensal das configurações: na etapa \textit{in-sample}, serão consideradas apenas as operações já encerradas até a data da escolha.
 
-A escolha da configuração utilizada seguirá o procedimento de \citeonline{paiva2019decision}. A cada mês, as configurações candidatas, formadas pelas combinações dos parâmetros testados, como o tamanho da janela de treinamento e o da janela de estimação da otimização, serão simuladas sobre os dados do próprio mês, na etapa \textit{in-sample}, e aquela que obtiver o maior retorno acumulado será aplicada no mês seguinte, na etapa \textit{out-of-sample}. Com isso, os parâmetros são reavaliados mensalmente e as decisões de cada mês são tomadas apenas com informações já disponíveis, o que reduz o risco de \textit{data snooping}. No presente trabalho, porém, os retornos-alvo de 1\%, 2\% e 3\% não farão parte dessa escolha, sendo avaliados separadamente, por constituírem uma das variáveis manipuladas do experimento.
+A escolha da configuração utilizada seguirá o procedimento de \citeonline{paiva2019decision}. A cada mês, as configurações candidatas, formadas pelas combinações dos parâmetros testados, como o tamanho da janela de treinamento e o da janela de estimação da otimização, serão simuladas sobre os dados do próprio mês, na etapa \textit{in-sample}, e aquela que obtiver o maior retorno acumulado será aplicada no mês seguinte, na etapa \textit{out-of-sample}. Com isso, os parâmetros são reavaliados mensalmente e as decisões de cada mês são tomadas apenas com informações já disponíveis, o que reduz o risco de \textit{data snooping}. Os hiperparâmetros do \acs{adaboost}, isto é, o número de estimadores e a taxa de aprendizado, serão definidos por busca em grade (\textit{grid search}), incluída nessa mesma escolha mensal: cada combinação será avaliada na etapa \textit{in-sample}, e a de maior retorno acumulado será aplicada no mês seguinte. No presente trabalho, porém, os retornos-alvo de 1\%, 2\% e 3\% não farão parte dessa escolha, sendo avaliados separadamente, por constituírem uma das variáveis manipuladas do experimento.
 
-Diferentemente de \citeonline{silva2026tomada}, que padronizou os atributos antes de cada etapa de treinamento por empregar modelos sensíveis à escala das variáveis, como redes neurais e \textit{Support Vector Classifier}, o presente trabalho não aplicará essa etapa. Isso porque o \acs{adaboost} utiliza, em sua configuração padrão no Scikit-learn, árvores de decisão de um nível (\textit{decision stumps}) como classificadores fracos \cite{sklearn2026adaboost}, e modelos baseados em árvores são invariantes a transformações monótonas das variáveis preditoras, como a padronização, pois definem suas divisões apenas pela ordenação dos valores de cada atributo \cite{buhlmann2007boosting}. Mantêm-se, contudo, a lógica de janelas deslizantes e a separação entre variáveis de entrada e variável-alvo adotadas pela autora.
+Diferentemente de \citeonline{silva2026tomada}, que padronizou os atributos antes de cada etapa de treinamento por empregar modelos sensíveis à escala das variáveis, como redes neurais e \textit{Support Vector Classifier}, o presente trabalho testará as duas condições: o \acs{adaboost} será treinado com os atributos padronizados e com os atributos em sua escala original. Do ponto de vista teórico, não se espera diferença entre elas, pois o \acs{adaboost} utiliza, em sua configuração padrão no Scikit-learn, árvores de decisão de um nível (\textit{decision stumps}) como classificadores fracos \cite{sklearn2026adaboost}, e modelos baseados em árvores são invariantes a transformações monótonas das variáveis preditoras, como a padronização, pois definem suas divisões apenas pela ordenação dos valores de cada atributo \cite{buhlmann2007boosting}. A comparação permitirá verificar essa propriedade empiricamente, nos dados analisados. Na versão padronizada, a média e o desvio-padrão de cada atributo serão calculados apenas com as observações da janela de treinamento e aplicados, sem novo ajuste, aos atributos do dia $t$ a ser classificado, de modo que nenhuma informação posterior à data da decisão seja incorporada ao modelo. Assim como os retornos-alvo, as duas versões serão avaliadas separadamente e não farão parte da escolha mensal de configurações. Mantêm-se, também, a lógica de janelas deslizantes e a separação entre variáveis de entrada e variável-alvo adotadas pela autora.
 
 Os ativos aos quais o \acs{adaboost} atribuir o valor 1 seguirão para a otimização da carteira, descrita na \autoref{sec_otimizacao_da_carteira}. A seleção de \textit{features}, o treinamento do \acs{adaboost} e o cálculo das métricas de classificação serão implementados com a biblioteca Scikit-learn.
 
@@ -217,7 +221,7 @@ A otimização será realizada em duas versões, como em \citeonline{silva2026to
 
 Na formulação do problema, adota-se, como em \citeonline{paiva2019decision}, a ausência de ativo livre de risco: as carteiras são compostas exclusivamente por criptoativos, e a taxa livre de risco é considerada nula no cálculo do índice de Sharpe. Os pesos são restritos ao intervalo entre 0 e 1 e devem somar 1, o que impede a venda a descoberto \cite{paiva2019decision,silva2026tomada}, restrição que corresponde à própria dinâmica do mercado \textit{spot}, no qual só é possível vender ativos efetivamente adquiridos. Os retornos esperados e a matriz de covariância serão estimados com janelas de 75, 90 e 105 dias anteriores à data de decisão, valores testados por \citeonline{paiva2019decision}, e a janela utilizada em cada mês será definida pelo mesmo procedimento de escolha mensal descrito na \autoref{sec_treinamento_e_classificacao}.
 
-A carteira será recalculada diariamente, a partir dos sinais emitidos na data anterior. Seguindo \citeonline{silva2026tomada}, cada posição poderá permanecer aberta por até quatro dias, conforme a janela de permanência, e não será aberta uma nova posição em um ativo enquanto a anterior não for encerrada, seja pelo atingimento do \textit{target}, seja pelo fim da janela. Também serão adotadas as regras de contingência da autora: quando nenhum ativo for selecionado, não haverá formação de carteira naquela data; quando apenas um ativo for selecionado, ele receberá todo o capital; e, quando o histórico disponível for insuficiente para a estimação ou o otimizador não convergir, o capital será distribuído igualmente entre os ativos selecionados.
+A carteira será recalculada diariamente, a partir dos sinais emitidos na data anterior. Cada posição poderá permanecer aberta por até um dia, conforme a janela de permanência, e, seguindo \citeonline{silva2026tomada}, não será aberta uma nova posição em um ativo enquanto a anterior não for encerrada, seja pelo atingimento do \textit{target}, seja pelo fim da janela. Também serão adotadas as regras de contingência da autora: quando nenhum ativo for selecionado, não haverá formação de carteira naquela data; quando apenas um ativo for selecionado, ele receberá todo o capital; e, quando o histórico disponível for insuficiente para a estimação ou o otimizador não convergir, o capital será distribuído igualmente entre os ativos selecionados.
 
 % -----------------------------------------------------------------------------
 \section{Avaliação e comparação entre baselines}

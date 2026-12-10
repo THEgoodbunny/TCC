@@ -51,14 +51,14 @@ Usar o AdaBoost para selecionar os criptoativos com chance de valorizar e o mode
   - os *timestamps* mudaram de milissegundos para microssegundos a partir de 2025, e isso foi harmonizado.
 - **Variáveis de decisão (base: Silva, 2026):**
   - **compra:** abertura da vela seguinte à análise;
-  - **máximo atingido:** maior preço atingido na janela de 4 dias;
+  - **máximo atingido:** maior preço atingido na janela de 1 dia (a máxima da vela seguinte);
   - **venda:** preço do alvo, se atingido, ou fechamento no fim da janela;
   - **resultado real:** retorno da operação simulada.
 - **Target:** binário (equação na seção 4.4). Vale 1 se o máximo na janela alcança a compra × (1 + alvo), com alvo de 1%, 2% ou 3%, e 0 se não alcança.
 - **Atributos:** 22 variáveis (base: Paiva et al., 2019), entre retornos logarítmicos de dias anteriores e indicadores técnicos como OBV e Parabolic SAR. Depois vem a seleção das *features* mais relevantes, feita com os atributos na escala original.
 - **Treinamento:**
   - janelas deslizantes no tempo;
-  - **sem padronização:** com *decision stumps*, o AdaBoost só usa a ordem dos valores de cada atributo, então a escala não muda o resultado. A Silva padronizou porque usou rede neural e SVC, que são sensíveis à escala.
+  - **com e sem padronização (pedido da banca):** as duas versões são rodadas e comparadas separadamente. Na padronizada, média e desvio vêm só da janela de treino e são aplicados ao dia classificado. Com *decision stumps*, o AdaBoost só usa a ordem dos valores, então a teoria diz que o resultado não muda; o teste confirma isso nos dados.
 - **Markowitz:** define os pesos entre os ativos que o AdaBoost classificou como 1.
 - **As 5 estratégias e o que cada uma mostra:**
   - **Buy-hold:** referência passiva.
@@ -78,8 +78,8 @@ Usar o AdaBoost para selecionar os criptoativos com chance de valorizar e o mode
 - **Gil (2002, p. 48) exige distribuição aleatória para ser experimento. Como fica?** Ela serve para equilibrar grupos de pessoas. Aqui todas as estratégias rodam sobre exatamente os mesmos dados e o mesmo período, então a única diferença entre elas é a variável manipulada.
 - **Como a pesquisa pode ser descritiva e explicativa ao mesmo tempo?** São partes diferentes do trabalho. É descritiva no desempenho do classificador e explicativa na comparação entre as estratégias, que atribui o resultado à seleção ou à otimização.
 - **Por que alvos de 1%, 2% e 3%?** A Silva (2026) usou 1%, 1,5% e 2% com ações, então a faixa é próxima. Alvos menores tendem a deixar as classes 0 e 1 mais equilibradas. Em compensação, a taxa da Binance (cerca de 0,1% por ordem) pesa mais.
-- **Por que a janela de 4 dias?** Ela segue Silva (2026). Saiba dizer se você testa outras janelas. Não confundir com as janelas de treino, que definem quanto histórico o modelo usa.
-- **Por que você não padronizou os dados, se a Silva padronizou?** Porque o AdaBoost com *decision stumps* é insensível à escala. A Silva precisou padronizar por causa da rede neural e do SVC.
+- **Por que a janela de 1 dia?** A Silva (2026) usou 4 dias; aqui a janela foi reduzida para 1 dia. Saiba justificar essa escolha e dizer se você testa outras janelas. Não confundir com as janelas de treino, que definem quanto histórico o modelo usa.
+- **Por que testar com e sem padronização, se o AdaBoost é insensível à escala?** A banca pediu para verificar na prática. A teoria diz que não muda; a comparação confirma ou mostra o contrário nos dados. A Silva padronizou porque usou rede neural e SVC. Na versão padronizada, os parâmetros vêm só da janela de treino, para não vazar informação do futuro.
 - **Por que velas diárias em UTC?** É a convenção da Binance. Declarar o fuso garante que o experimento possa ser reproduzido, porque outro fuso geraria velas diferentes.
 - **Como evitou vazamento de dados?** Pelas janelas deslizantes e por atributos que usam só dados até a vela da análise.
 - **E se o AdaBoost + Markowitz não ganhar das outras?** Também é resultado: reforça a Hipótese do Mercado Eficiente e o que a literatura diz sobre os limites da sofisticação. O desenho com as baselines mostra qual parte falhou.

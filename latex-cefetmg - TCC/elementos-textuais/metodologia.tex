@@ -122,7 +122,7 @@ Diferentemente das bolsas de valores, que operam em pregões com horário defini
 
 Os arquivos de cada par de negociação, disponibilizados no formato \ac{csv}, serão convertidos para o formato Parquet, mais compacto e eficiente para consultas, e reunidos em uma base única, sobre a qual serão realizados o tratamento dos dados e as etapas seguintes do experimento.
 
-Serão considerados apenas os pares negociados contra o USDT, para que os preços de todos os criptoativos fiquem expressos na mesma unidade, atrelada ao dólar americano, e os seus retornos possam ser comparados entre si. As \textit{stablecoins}, cujo valor é atrelado a uma moeda fiduciária, serão excluídas, pois os seus preços praticamente não oscilam e, portanto, não teriam condições de atingir os retornos-alvo definidos. Entre os pares restantes, serão selecionados os 40 criptoativos com maior volume de negociação, medido pelo volume na moeda de cotação, isto é, em USDT, o que permite comparar diretamente ativos com preços muito diferentes. A ordenação será feita com base no volume acumulado ao longo de todo o período analisado.
+Serão considerados apenas os pares negociados contra o USDT, para que os preços de todos os criptoativos fiquem expressos na mesma unidade, atrelada ao dólar americano, e os seus retornos possam ser comparados entre si. As \textit{stablecoins}, cujo valor é atrelado a uma moeda fiduciária, serão excluídas, pois os seus preços praticamente não oscilam e, portanto, não teriam condições de atingir os retornos-alvo definidos. Entre os pares restantes, serão selecionados os 40 criptoativos com maior volume de negociação.
 
 % -----------------------------------------------------------------------------
 \section{Construção das variáveis de decisão}
